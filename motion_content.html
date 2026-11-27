@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحتوى المتحرك | بيئة العلوم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1a5f7a; --accent: #00d2ff; --dark: #0a2647; --bg: #f8fafc; }
+        
+        /* تعديل بسيط للهوامش عشان الناف بار الجديد */
+        body { font-family: 'Cairo', sans-serif; background: var(--bg); margin: 0; padding-top: 80px; }
+        
+        /* --- تنسيقات الناف بار الجديد --- */
+        .top-nav {
+            background: var(--dark);
+            height: 65px;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            right: 0;
+            z-index: 9999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .top-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .top-nav a:hover { color: var(--accent); }
+
+        /* --- تنسيق زر العودة السفلي --- */
+        .footer-nav {
+            text-align: center;
+            padding: 50px 0;
+            margin-top: 40px;
+            background: #fff;
+            border-top: 1px solid #eee;
+        }
+
+        .exit-btn {
+            background: var(--dark);
+            color: white;
+            padding: 15px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 900;
+            border: 2px solid var(--accent);
+            transition: 0.4s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exit-btn:hover {
+            background: var(--accent);
+            color: var(--dark);
+            transform: scale(1.05);
+        }
+
+        /* --- الأكواد الأصلية بتاعتك (بدون تغيير) --- */
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .lesson-card { background: white; border-radius: 25px; padding: 30px; margin-bottom: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-right: 8px solid var(--primary); }
+        .lesson-header { color: var(--primary); margin-bottom: 25px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .video-box { background: #000; border-radius: 15px; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; color: white; overflow: hidden; position: relative; }
+        .video-item { display: flex; flex-direction: column; gap: 10px; }
+        .mini-quiz-btn { display: block; text-align: center; background: #f0f9ff; color: var(--primary); text-decoration: none; padding: 12px; border-radius: 12px; font-weight: 700; font-size: 0.85rem; border: 1px solid var(--accent); margin-top: 10px; transition: 0.3s; }
+        .mini-quiz-btn:hover { background: var(--accent); color: white; transform: translateY(-2px); }
+        .final-quiz-wrapper { margin-top: 35px; padding-top: 20px; border-top: 2px dashed #e2e8f0; text-align: center; }
+        .main-quiz-btn { display: inline-flex; align-items: center; gap: 15px; background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: white; text-decoration: none; padding: 15px 40px; border-radius: 50px; font-weight: 900; font-size: 1.1rem; box-shadow: 0 10px 20px rgba(26, 95, 122, 0.2); transition: 0.4s; }
+        .main-quiz-btn:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(26, 95, 122, 0.4); background: var(--accent); color: var(--dark); }
+        .main-quiz-btn span { font-size: 1.5rem; }
+        h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--dark); }
+        
+
+        .obj-box { flex: 1; background: #f1f8ff; border: 1px solid #cfe9f7; border-radius: 14px; padding: 12px 16px; font-size: 0.88rem; color: var(--dark); }
+        .obj-title { font-weight: 900; color: var(--primary); display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+        .obj-box ol { margin: 0; padding-right: 22px; line-height: 1.8; }
+        .video-box video { object-fit: contain; background: #000; }
+        .mini-quiz-btn, .main-quiz-btn, .exit-btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; }
+        .mini-quiz-btn { display: flex; }
+        @media (max-width: 768px) {
+            .video-grid { grid-template-columns: 1fr; }
+            .top-nav { padding: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <a href="index.html"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> العودة للرئيسية</a>
+        <div style="color: white; font-size: 0.8rem; opacity: 0.8;">بيئة تعلم العلوم | الفصل الدراسي الثاني</div>
+    </nav>
+
+    <div class="container">
+        <h1 style="text-align: center; color: var(--dark); margin-bottom: 40px;">مسار الإنفوجرافيك المتحرك</h1>
+
+        <div class="lesson-card">
+            <h2 class="lesson-header">الدرس الأول: طاقة الوضع</h2>
+            <div class="video-grid">
+                <div class="video-item">
+                    <h3>الجزء الأول</h3>
+                    <div class="obj-box"><div class="obj-title"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> بعد مشاهدة هذا الجزء يجب أن تكون قادرًا على أن:</div><ol><li>يفرق بين المسافة والإزاحة.</li><li>يحسب مقدار سرعة جسم بمعلومية المسافة والزمن.</li><li>يتعرف مفهوم الشغل.</li></ol></div>
+                    <div class="video-box">
+                        <video controls preload="metadata" poster="poster_lesson1_part1.jpg" style="width: 100%; height: 100%;">
+                            <source src="lesson1_part1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <a href="https://wayground.com/join/quiz/69dce1db9dc0f3e60ce673b6/start?studentShare=true" class="mini-quiz-btn"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg> تقييم (1)</a>
+                </div>
+
+                <div class="video-item">
+                    <h3>الجزء الثاني</h3>
+                    <div class="obj-box"><div class="obj-title"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> بعد مشاهدة هذا الجزء يجب أن تكون قادرًا على أن:</div><ol><li>يفرق بين المتغير المستقل والمتغير التابع والمتغيرات الضابطة.</li><li>يوضح العلاقة بين الطاقة والشغل.</li><li>يتعرف مفهوم طاقة الوضع.</li><li>يكتشف العلاقة بين ارتفاع الجسم عن سطح الأرض وطاقة وضعه.</li><li>يحدد طاقة وضع جسم رياضيًا.</li></ol></div>
+                    <div class="video-box">
+                        <video controls preload="metadata" poster="poster_lesson1_part2.jpg" style="width: 100%; height: 100%;">
+                            <source src="lesson1_part2.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <a href="https://wayground.com/join/quiz/69e39862775c3d44a4581790/start?studentShare=true" class="mini-quiz-btn"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg> تقييم (2)</a>
+                </div>
+            </div>
+
+            <div class="final-quiz-wrapper">
+                <a href="https://wayground.com/join/quiz/69e39deb28da226ad7bda5f8/start?studentShare=true" class="main-quiz-btn">
+                    <svg class="ico" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg> الاختبار الشامل على الدرس الأول
+                </a>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <h2 class="lesson-header">الدرس الثاني: طاقة الحركة</h2>
+            <div class="video-grid">
+                <div class="video-item">
+                    <h3>الجزء الأول</h3>
+                    <div class="obj-box"><div class="obj-title"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> بعد مشاهدة هذا الجزء يجب أن تكون قادرًا على أن:</div><ol><li>يتعرف مفهوم طاقة الحركة.</li><li>يحدد طاقة حركة جسم رياضيًا.</li><li>يحلل العلاقة بين طاقة الحركة وكتلة الجسم المتحرك.</li><li>يحلل العلاقة بين طاقة الحركة ومربع سرعة الجسم المتحرك.</li></ol></div>
+                    <div class="video-box">
+                        <video controls preload="metadata" poster="poster_lesson2_part1.jpg" style="width: 100%; height: 100%;">
+                            <source src="lesson2_part1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <a href="https://wayground.com/join/quiz/69e3a2e428da226ad7bdac68/start?studentShare=true" class="mini-quiz-btn"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg> تقييم (1)</a>
+                </div>
+
+                <div class="video-item">
+                    <h3>الجزء الثاني</h3>
+                    <div class="obj-box"><div class="obj-title"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> بعد مشاهدة هذا الجزء يجب أن تكون قادرًا على أن:</div><ol><li>يقارن بين طاقة الوضع وطاقة الحركة.</li><li>يستنتج العلاقة بين طاقة الوضع وطاقة الحركة.</li><li>يقدم أمثلة حياتية عن تحول طاقة الوضع إلى طاقة حركة.</li></ol></div>
+                    <div class="video-box">
+                        <video controls preload="metadata" poster="poster_lesson2_part2.jpg" style="width: 100%; height: 100%;">
+                            <source src="lesson2_part2.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <a href="https://wayground.com/join/quiz/69e3b552d1f838679b7e60bb/start?studentShare=true" class="mini-quiz-btn"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg> تقييم (2)</a>
+                </div>
+            </div>
+
+            <div class="final-quiz-wrapper">
+                <a href="https://wayground.com/join/quiz/69e3b6c9d1f838679b7e61ba/start?studentShare=true" class="main-quiz-btn">
+                    <svg class="ico" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg> الاختبار الشامل على الدرس الثاني
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-nav">
+            <a href="index.html" class="exit-btn">
+                <svg class="ico" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="8 17 3 12 8 7"/><line x1="3" x2="15" y1="12" y2="12"/></svg> إنهاء الجلسة والعودة للرئيسية
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

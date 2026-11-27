@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحتوى التفاعلي | بيئة العلوم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1a5f7a; --accent: #00d2ff; --dark: #0a2647; --bg: #f0f7ff; }
+        
+        /* ضبط الهوامش للناف بار */
+        body { font-family: 'Cairo', sans-serif; background: var(--bg); margin: 0; padding-top: 80px; }
+
+        /* --- تنسيق الناف بار العلوي الثابت --- */
+        .top-nav {
+            background: var(--dark);
+            height: 65px;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            right: 0;
+            z-index: 9999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .top-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .top-nav a:hover { color: var(--accent); }
+
+        /* --- تنسيقات الكروت الأصلية --- */
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .inter-card { background: white; border-radius: 25px; padding: 40px; margin-bottom: 30px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.05); border: 2px solid var(--accent); }
+        .icon-box { width: 76px; height: 76px; border-radius: 50%; background: #e6f7fd; color: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; }
+        .exit-btn { display: inline-flex; align-items: center; gap: 10px; }
+        .obj-box { text-align: right; background: #f1f8ff; border: 1px solid #cfe9f7; border-radius: 14px; padding: 12px 18px; font-size: 0.9rem; color: var(--dark); margin-top: 14px; }
+        .obj-title { font-weight: 900; color: var(--primary); display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+        .obj-box ol { margin: 0; padding-right: 22px; line-height: 1.8; columns: 2; column-gap: 30px; }
+        @media (max-width: 768px) { .obj-box ol { columns: 1; } }
+        .embed-wrap { margin-top: 18px; border-radius: 16px; overflow: hidden; border: 1px solid #cfe9f7; background: #f1f8ff; aspect-ratio: 16/10; }
+        .embed-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+        .play-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--primary); color: white; text-decoration: none; padding: 15px 40px; border-radius: 12px; font-weight: bold; margin-top: 20px; transition: 0.3s; }
+        .play-btn:hover { background: var(--accent); transform: translateY(-5px); }
+        .lesson-tag { color: var(--accent); font-weight: 900; font-size: 0.9rem; text-transform: uppercase; }
+
+        /* --- تنسيق زر العودة السفلي --- */
+        .footer-nav {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 30px;
+        }
+
+        .exit-btn {
+            background: var(--dark);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 900;
+            border: 2px solid var(--accent);
+            transition: 0.4s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exit-btn:hover {
+            background: var(--accent);
+            color: var(--dark);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <a href="index.html"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> العودة للرئيسية</a>
+    </nav>
+
+    <div class="container">
+        <h1 style="text-align: center; color: var(--dark); margin-bottom: 40px;">مسار الإنفوجرافيك التفاعلي</h1>
+
+        <div class="inter-card">
+            <div class="icon-box"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></div>
+            <span class="lesson-tag">الدرس الأول</span>
+            <h2>المحتوى التفاعلي: طاقة الوضع</h2>
+            <p>اضغط على عناصر الإنفوجرافيك لاستكشاف مفاهيم الدرس والبدء في التعلم باللعب.</p>
+            <div class="obj-box"><div class="obj-title"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> بعد دراسة هذا الدرس يجب أن تكون قادرًا على أن:</div><ol><li>يفرق بين المسافة والإزاحة.</li><li>يحسب مقدار سرعة جسم بمعلومية المسافة والزمن.</li><li>يتعرف مفهوم الشغل.</li><li>يوضح العلاقة بين الطاقة والشغل.</li><li>يتعرف مفهوم طاقة الوضع.</li><li>يكتشف العلاقة بين ارتفاع الجسم عن سطح الأرض وطاقة وضعه.</li><li>يحدد طاقة وضع جسم رياضيًا.</li><li>يفرق بين المتغير المستقل والمتغير التابع والمتغيرات الضابطة.</li></ol></div>
+            <div class="embed-wrap"><iframe src="https://codepen.io/noorulhoda/embed/LERMQOK?default-tab=result&editable=false" title="الإنفوجرافيك التفاعلي: طاقة الوضع" loading="lazy" allowfullscreen></iframe></div>
+            <a href="https://codepen.io/noorulhoda/full/LERMQOK" target="_blank" class="play-btn"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> فتح في نافذة كاملة</a>
+        </div>
+
+        <div class="inter-card">
+            <div class="icon-box"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></div>
+            <span class="lesson-tag">الدرس الثاني</span>
+            <h2>المحتوى التفاعلي: طاقة الحركة</h2>
+            <p>استكشف المفاهيم العلمية من خلال هذا النشاط التفاعلي الممتع.</p>
+            <div class="obj-box"><div class="obj-title"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> بعد دراسة هذا الدرس يجب أن تكون قادرًا على أن:</div><ol><li>يتعرف مفهوم طاقة الحركة.</li><li>يحدد طاقة حركة جسم رياضيًا.</li><li>يحلل العلاقة بين طاقة الحركة وكتلة الجسم المتحرك.</li><li>يحلل العلاقة بين طاقة الحركة ومربع سرعة الجسم المتحرك.</li><li>يقارن بين طاقة الوضع وطاقة الحركة.</li><li>يستنتج العلاقة بين طاقة الوضع وطاقة الحركة.</li><li>يقدم أمثلة حياتية عن تحول طاقة الوضع إلى طاقة حركة.</li></ol></div>
+            <div class="embed-wrap"><iframe src="https://codepen.io/noorulhoda/embed/VwQGEPq?default-tab=result&editable=false" title="الإنفوجرافيك التفاعلي: طاقة الحركة" loading="lazy" allowfullscreen></iframe></div>
+            <a href="https://codepen.io/noorulhoda/full/VwQGEPq" target="_blank" class="play-btn"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> فتح في نافذة كاملة</a>
+        </div>
+
+        <div class="footer-nav">
+            <a href="index.html" class="exit-btn">
+                <svg class="ico" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="8 17 3 12 8 7"/><line x1="3" x2="15" y1="12" y2="12"/></svg> إنهاء النشاط والعودة للرئيسية
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

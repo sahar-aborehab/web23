@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا | بيئة تعلم العلوم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Changa:wght@500;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a5f7a;
+            --accent: #00d2ff;
+            --dark: #0a2647;
+            --white: #ffffff;
+            --soft-bg: #f8fafc;
+            --transition: all 0.4s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--soft-bg);
+            color: var(--dark);
+            line-height: 1.8;
+        }
+    /* تنسيق القائمة المنسدلة */
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: white;
+        min-width: 180px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+        border-radius: 12px;
+        z-index: 1;
+        top: 100%;
+        right: 0;
+        overflow: hidden;
+    }
+    .dropdown-content a {
+        color: var(--dark) !important;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-size: 0.9rem !important;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .dropdown-content a:hover { background-color: var(--soft-blue); color: var(--accent) !important; }
+    .dropdown:hover .dropdown-content { display: block; }
+
+        /* الناف بار (مطابق للرئيسية للربط) */
+        .navbar {
+            background: var(--dark);
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 2000;
+        }
+
+        .nav-links { display: flex; gap: 40px; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* هيدر الصفحة */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            padding: 120px 20px 80px;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-family: 'Changa', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* حاوية المعلومات */
+        .info-container {
+            max-width: 1100px;
+            margin: -40px auto 60px;
+            padding: 0 20px;
+        }
+
+        /* كارت التعريف الرئيسي */
+        .about-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            border-right: 10px solid var(--accent);
+        }
+
+        .about-card h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-family: 'Changa', sans-serif;
+        }
+
+        /* شبكة مميزات البيئة */
+        .environment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .env-item {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.02);
+            text-align: center;
+        }
+
+        .env-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.07);
+        }
+
+        .icon-wrap {
+            width: 70px;
+            height: 70px;
+            background: var(--soft-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .env-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* الفوتر */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .designer {
+            color: var(--accent);
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { gap: 15px; font-size: 0.8rem; }
+            .page-header h1 { font-size: 1.8rem; }
+        }
+
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .c-card { background: var(--white); border-radius: 22px; padding: 34px; box-shadow: 0 15px 40px rgba(0,0,0,0.05); text-align: center; border-top: 6px solid var(--accent); }
+        .c-card .ic { width: 70px; height: 70px; border-radius: 50%; background: #e6f7fd; color: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+        .c-card h3 { color: var(--primary); font-family: 'Changa', sans-serif; margin-bottom: 8px; }
+        .c-card a.btn { display: inline-block; margin-top: 14px; background: var(--primary); color: #fff; text-decoration: none; padding: 10px 26px; border-radius: 30px; font-weight: 700; }
+        .c-card a.btn:hover { background: var(--accent); color: var(--dark); }
+    </style>
+</head>
+<body>
+
+<style>
+    /* تنسيق القائمة المنسدلة */
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: white;
+        min-width: 180px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+        border-radius: 12px;
+        z-index: 1;
+        top: 100%;
+        right: 0;
+        overflow: hidden;
+    }
+    .dropdown-content a {
+        color: var(--dark) !important;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-size: 0.9rem !important;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .dropdown-content a:hover { background-color: var(--soft-blue); color: var(--accent) !important; }
+    .dropdown:hover .dropdown-content { display: block; }
+</style>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="instructions.html">التعليمات</a>
+        <a href="intro.html">عن البيئة</a>
+        <div class="dropdown">
+            <a href="#" >المحتوى ▾</a>
+            <div class="dropdown-content">
+                <a href="login.html?type=motion">الإنفوجرافيك المتحرك</a>
+                <a href="login.html?type=interactive">الإنفوجرافيك التفاعلي</a>
+            </div>
+        </div>
+        <a href="supervision.html">الإعداد والإشراف</a>
+        <a href="contact.html" style="color: var(--accent) !important;">تواصل معنا</a>
+    </div>
+</nav>
+
+    <header class="page-header">
+        <h1>تواصل معنا</h1>
+        <p>نحن هنا لمساعدتك</p>
+    </header>
+
+    <main class="info-container">
+        <section class="about-card">
+            <h2>يسعدنا تواصلك</h2>
+            <p>إذا واجهتك مشكلة في الدخول إلى البيئة أو في تشغيل المحتوى، أو كان لديك سؤال عن الدروس، يمكنك التواصل مع الباحثة.</p>
+        </section>
+        <div class="contact-grid">
+            <div class="c-card"><div class="ic"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><h3>الباحثة</h3><p>سحر سيد أبورحاب</p><p>باحثة ماجستير تكنولوجيا التعليم</p></div>
+            <div class="c-card"><div class="ic"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><h3>البريد الإلكتروني</h3><p dir="ltr">saharaborehab430@gmail.com</p><a class="btn" href="mailto:saharaborehab430@gmail.com">أرسل رسالة</a></div>
+            <div class="c-card"><div class="ic"><svg class="ico" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex-shrink:0"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>العنوان</h3><p>كلية التربية - جامعة الوادي الجديد</p><p>قسم المناهج وطرق التدريس</p></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>جميع الحقوق محفوظة للباحثة سحر سيد أبورحاب &copy; 2026</p>
+    </footer>
+
+</body>
+</html>
