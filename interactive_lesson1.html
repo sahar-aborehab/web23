@@ -1,0 +1,536 @@
+<!doctype html>
+<!--
+The MIT License (MIT)
+
+Copyright (c) 2026 noorulhoda (https://codepen.io/noorulhoda/pen/LERMQOK)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <title>الإنفوجرافيك التفاعلي: طاقة الوضع</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Tajawal', sans-serif; }
+    html, body { height: 100%; margin: 0; }
+
+    .concept-btn { transition: all 0.3s ease; }
+    .concept-btn:hover:not(:disabled) { transform: translateY(-4px); }
+
+    .card-enter { animation: slideUp 0.4s ease forwards; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-option {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .quiz-option:hover { transform: scale(1.02); }
+    .quiz-option.correct { background: #059669 !important; color: white !important; border-color: #059669 !important; }
+    .quiz-option.wrong { background: #dc2626 !important; color: white !important; border-color: #dc2626 !important; }
+
+    .progress-dot { width: 12px; height: 12px; border-radius: 50%; transition: all 0.3s; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);">
+   <div class="max-w-3xl mx-auto px-4 py-8"><!-- Header -->
+    <header class="text-center mb-10">
+     <div class="inline-flex items-center gap-3 mb-3"><i data-lucide="atom" style="width:36px;height:36px;color:#facc15;"></i>
+      <h1 id="mainTitle" class="text-3xl md:text-4xl font-extrabold text-white">
+        طاقة الوضع</h1><i data-lucide="zap" style="width:36px;height:36px;color:#facc15;"></i>
+     </div>
+     <p class="text-slate-400 text-lg">ابدأ مستعينا بالله .. </p>
+      
+    </header><!-- Objectives Section -->
+    <div id="objectivesSection" class="mb-10 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border-2 border-indigo-500/40 p-8 card-enter">
+     <div class="flex items-center gap-3 mb-5"><i data-lucide="target" style="width:32px;height:32px;color:#a78bfa;"></i>
+      <h2 class="text-2xl font-bold text-indigo-300">أهداف الدرس 🎯</h2>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+      <div class="flex gap-3 text-slate-200"><span class="text-indigo-400 font-bold flex-shrink-0">1.</span> <span>التفريق بين المسافة والإزاحة</span>
+      </div>
+      <div class="flex gap-3 text-slate-200"><span class="text-indigo-400 font-bold flex-shrink-0">2.</span> <span>حساب السرعة من المسافة والزمن</span>
+      </div>
+      <div class="flex gap-3 text-slate-200"><span class="text-indigo-400 font-bold flex-shrink-0">3.</span> <span>التعرف على مفهوم الشغل</span>
+      </div>
+      <div class="flex gap-3 text-slate-200"><span class="text-indigo-400 font-bold flex-shrink-0">4.</span> <span>العلاقة بين الطاقة والشغل</span>
+      </div>
+      <div class="flex gap-3 text-slate-200"><span class="text-indigo-400 font-bold flex-shrink-0">5.</span> <span>التعرف على طاقة الوضع</span>
+      </div>
+      <div class="flex gap-3 text-slate-200"><span class="text-indigo-400 font-bold flex-shrink-0">6.</span> <span>العلاقة بين الارتفاع وطاقة الوضع</span>
+      </div>
+      <div class="flex gap-3 text-slate-200"><span class="text-indigo-400 font-bold flex-shrink-0">7.</span> <span>حساب طاقة الوضع رياضياً</span>
+      </div>
+      <div class="flex gap-3 text-slate-200"><span class="text-indigo-400 font-bold flex-shrink-0">8.</span> <span>التفريق بين أنواع المتغيرات في التجارب</span>
+      </div>
+     </div><button onclick="startLearning()" class="w-full py-3 rounded-xl bg-indigo-500 text-white font-bold text-lg hover:bg-indigo-600 transition"> ابدأ الدرس الآن ➡️ </button>
+
+    </div><!-- Buttons -->
+
+    <div id="btnGroup" class="hidden grid grid-cols-1 sm:grid-cols-6 gap-5 mb-8"><button id="btn-energy" onclick="showConcept('energy')" class="concept-btn rounded-2xl p-6 text-center border-2 border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20">
+      <div class="text-5xl mb-3">
+       📏
+      </div>
+      <div class="text-xl font-bold text-amber-300">
+       المسافة والإزاحة
+      </div></button> <button id="btn-heat" onclick="showConcept('heat')" class="concept-btn rounded-2xl p-6 text-center border-2 border-red-500/30 bg-red-500/10 hover:bg-red-500/20" style="opacity:0.4;cursor:not-allowed;" disabled>
+      <div class="text-5xl mb-3">
+       ⚡
+      </div>
+      <div class="text-xl font-bold text-red-300">
+       السرعة
+      </div></button> <button id="btn-electricity" onclick="showConcept('electricity')" class="concept-btn rounded-2xl p-6 text-center border-2 border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20" style="opacity:0.4;cursor:not-allowed;" disabled>
+      <div class="text-5xl mb-3">
+       💪
+      </div>
+      <div class="text-xl font-bold text-cyan-300">
+       الشغل
+      </div></button> <button id="btn-science" onclick="showConcept('science')" class="concept-btn rounded-2xl p-6 text-center border-2 border-green-500/30 bg-green-500/10 hover:bg-green-500/20" style="opacity:0.4;cursor:not-allowed;" disabled>
+      <div class="text-5xl mb-3">
+       🔬
+      </div>
+      <div class="text-xl font-bold text-green-300">
+       عمليات العلم
+      </div></button> <button id="btn-potential" onclick="showConcept('potential')" class="concept-btn rounded-2xl p-6 text-center border-2 border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20" style="opacity:0.4;cursor:not-allowed;" disabled>
+      <div class="text-5xl mb-3">
+       🌟
+      </div>
+      <div class="text-xl font-bold text-purple-300">
+       الطاقة وطاقة الوضع
+      </div></button> <button id="btn-general" onclick="startGeneralQuiz()" class="concept-btn rounded-2xl p-6 text-center border-2 border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20" style="opacity:0.4;cursor:not-allowed;" disabled>
+      <div class="text-5xl mb-3">
+       📚
+      </div>
+      <div class="text-xl font-bold text-indigo-300">
+       أسئلة عامة
+      </div></button>
+    </div><!-- Content Area -->
+    <div id="contentArea" class="hidden"></div><!-- Score Summary -->
+    <div id="scoreSummary" class="hidden text-center mt-6 p-6 rounded-2xl bg-slate-800/60 border border-slate-700 card-enter"></div>
+   </div>
+  </div>
+  <script>
+    const concepts = {
+      energy: {
+        emoji: '📏', title: 'المسافة والإزاحة', color: 'amber',
+        videoUrl: 'https://www.canva.com/design/DAHHJuo2aCw/A_HrehwZEALp3zUWJ8Lfwg/watch?embed',
+        questions: [
+          { q: 'وحدة قياس الإزاحة هي ............................', options: ['g', 'kg', 'km', 'm/s'], correct: 2 }
+        ]
+      },
+      heat: {
+        emoji: '⚡', title: 'السرعة', color: 'red',
+        videoUrl: 'https://www.canva.com/design/DAHHJu_w4bE/H3m1JlNbJ_A3_bCisfqBgg/watch?embed',
+        questions: [
+          { q: 'عندما تزيد المسافة للضعف فإن السرعة ....................', options: ['تزداد للضعف', 'تظل ثابتة', 'تقل للنصف'], correct: 0 }
+        ]
+      },
+      electricity: {
+        emoji: '💪', title: 'الشغل', color: 'cyan',
+        videoUrl: 'https://www.canva.com/design/DAHHJuiDutQ/a9sqFt2-MScHYbKvu5F-lw/watch?embed',
+        questions: [
+          { q: 'عند دفع شخص جسم بقوة مقدارها 40N فتحرك في خط مستقيم مسافة قدرها 10m في نفس اتجاه القوة فإن الشغل يساوي J..........................', options: ['400', '40', '4'], correct: 0 }
+        ]
+      },
+      science: {
+        emoji: '🔬', title: 'عمليات العلم', color: 'purple',
+        videoUrl: 'https://www.canva.com/design/DAHHJs8qzj4/RkEabpx_3aopJ0QCenIXxg/watch?embed',
+        questions: [
+          { q: 'المتغير الذي يتم تغييره أثناء إجراء التجربة هو المتغير ...............', options: ['التابع', 'المستقل', 'الضابط'], correct: 1 }
+        ]
+      },
+      potential: {
+        emoji: '🌟', title: 'الطاقة وطاقة الوضع', color: 'green',
+        videoUrl: 'https://www.canva.com/design/DAHHJtfXpsY/iNtataDzj0Gnsoxf04awfw/watch?embed',
+        questions: [
+          { q: 'جسم يختزن طاقة مقدارها J 55 على ارتفاع m 11 من سطح الأرض، فإن كتلة هذا الجسم تساوى........................... (ملحوظة: وزن الجسم = الكتلة × 10)', options: ['5 kg', '0.5 kg', '10 kg'], correct: 1 }
+        ]
+      }
+    };
+
+    const generalQuestions = [
+      { 
+        q: '1️⃣ قطع عداء مسافة قدرها 250m في زمن قدره 50s فإن سرعة العداء = m/s...', 
+        options: ['15 m/s', '10 m/s', '5 m/s'], 
+        correct: 2,
+        explanation: 'السرعة = المسافة ÷ الزمن = 250 ÷ 50 = 5 m/s ✅'
+      },
+      { 
+        q: '2️⃣ طاقة وضع قطة وزنها 50N تقفز لأعلى في الهواء لارتفاع 2m تساوي J...', 
+        options: ['100 J', '150 J', '10 J'], 
+        correct: 0,
+        explanation: 'طاقة الوضع = الوزن × الارتفاع = 50 × 2 = 100 J ✅'
+      },
+      { 
+        q: '3️⃣ وزن صخر موضوع على ارتفاع 12m فوق سطح الأرض، وطاقة وضعه 240J هو N...', 
+        options: ['2 N', '20 N', '24 N'], 
+        correct: 1,
+        explanation: 'الوزن = طاقة الوضع ÷ الارتفاع = 240 ÷ 12 = 20 N ✅'
+      },
+      { 
+        q: '4️⃣ مقدار القوة المؤثرة عند بذل شغل مقداره 1000J لإزاحة جسم 50m في نفس اتجاه القوة = N...', 
+        options: ['20 N', '50 N', '25 N'], 
+        correct: 0,
+        explanation: 'القوة = الشغل ÷ الإزاحة = 1000 ÷ 50 = 20 N ✅'
+      }
+    ];
+
+    let currentConcept = null;
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+    let unlockedConcepts = new Set(['energy']);
+    let completedConcepts = new Set();
+    let inGeneralQuiz = false;
+
+    function startLearning() {
+      document.getElementById('objectivesSection').classList.add('hidden');
+      document.getElementById('btnGroup').classList.remove('hidden');
+    }
+
+    const colorMap = { 
+      amber: { bg: 'bg-amber-500/10', border: 'border-amber-500/40', text: 'text-amber-300', accent: '#f59e0b' }, 
+      red: { bg: 'bg-red-500/10', border: 'border-red-500/40', text: 'text-red-300', accent: '#ef4444' }, 
+      cyan: { bg: 'bg-cyan-500/10', border: 'border-cyan-500/40', text: 'text-cyan-300', accent: '#06b6d4' },
+      green: { bg: 'bg-green-500/10', border: 'border-green-500/40', text: 'text-green-300', accent: '#10b981' },
+      purple: { bg: 'bg-purple-500/10', border: 'border-purple-500/40', text: 'text-purple-300', accent: '#a855f7' }
+    };
+
+    function showConcept(key) {
+      if (!unlockedConcepts.has(key)) return;
+      
+      currentConcept = key;
+      currentQ = 0;
+      score = 0;
+      answered = false;
+      const c = concepts[key];
+      const cl = colorMap[c.color];
+      document.getElementById('scoreSummary').classList.add('hidden');
+
+      const area = document.getElementById('contentArea');
+      area.classList.remove('hidden');
+      
+      area.innerHTML = `
+        <div class="space-y-5">
+          <div class="card-enter rounded-2xl ${cl.bg} border-2 ${cl.border} p-6 md:p-8">
+            <div class="flex items-center gap-3 mb-6">
+              <span class="text-4xl">${c.emoji}</span>
+              <h2 class="text-2xl font-bold ${cl.text}">${c.title}</h2>
+            </div>
+            <div class="w-full rounded-xl overflow-hidden mb-6 bg-black" style="aspect-ratio: 16/9;">
+              <iframe width="100%" height="100%" src="${c.videoUrl}" title="فيديو ${c.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="text-center">
+              <button onclick="startQuiz()" class="px-8 py-3 rounded-xl font-bold text-white text-lg" style="background:${cl.accent};">
+                ابدأ الأسئلة 🚀
+              </button>
+            </div>
+          </div>
+        </div>`;
+      
+      lucide.createIcons();
+    }
+
+    function startQuiz() { showQuestion(); }
+
+    function showQuestion() {
+      answered = false;
+      const c = concepts[currentConcept];
+      const cl = colorMap[c.color];
+      const qq = c.questions[currentQ];
+      const area = document.getElementById('contentArea');
+
+      let dots = c.questions.map((_, i) =>
+        `<div class="progress-dot" style="background:${i < currentQ ? cl.accent : i === currentQ ? 'white' : '#475569'};"></div>`
+      ).join('');
+
+      let opts = qq.options.map((o, i) =>
+        `<div class="quiz-option p-4 rounded-xl border-2 border-slate-600 bg-slate-800/50 text-slate-200 text-lg" data-idx="${i}" onclick="checkAnswer(${i})">${o}</div>`
+      ).join('');
+
+      area.innerHTML = `
+        <div class="card-enter rounded-2xl ${cl.bg} border-2 ${cl.border} p-6 md:p-8">
+          <div class="flex items-center justify-between mb-5">
+            <span class="${cl.text} font-bold text-lg">السؤال ${currentQ + 1} من ${c.questions.length}</span>
+            <div class="flex gap-2">${dots}</div>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-5">${qq.q}</h3>
+          <div class="grid gap-3" id="optionsGrid">${opts}</div>
+          <div id="feedback" class="mt-4 text-center hidden"></div>
+        </div>`;
+    }
+
+    function showGeneralQuestion() {
+      answered = false;
+      const qq = generalQuestions[currentQ];
+      const cl = colorMap.purple;
+      const area = document.getElementById('contentArea');
+
+      let dots = generalQuestions.map((_, i) =>
+        `<div class="progress-dot" style="background:${i < currentQ ? cl.accent : i === currentQ ? 'white' : '#475569'};"></div>`
+      ).join('');
+
+      let opts = qq.options.map((o, i) =>
+        `<div class="quiz-option p-4 rounded-xl border-2 border-slate-600 bg-slate-800/50 text-slate-200 text-lg" data-idx="${i}" onclick="checkGeneralAnswer(${i})">${o}</div>`
+      ).join('');
+
+      area.innerHTML = `
+        <div class="card-enter rounded-2xl ${cl.bg} border-2 ${cl.border} p-6 md:p-8">
+          <div class="flex items-center justify-between mb-5">
+            <span class="${cl.text} font-bold text-lg">السؤال ${currentQ + 1} من ${generalQuestions.length}</span>
+            <div class="flex gap-2">${dots}</div>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-5">${qq.q}</h3>
+          <div class="grid gap-3" id="optionsGrid">
+            ${qq.options.map((o, i) => `<div class="quiz-option p-4 rounded-xl border-2 border-slate-600 bg-slate-800/50 text-slate-200 text-lg cursor-pointer" onclick="checkGeneralAnswer(${i})">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full border-2 border-slate-500 flex items-center justify-center text-sm font-bold">${String.fromCharCode(65 + i)}</div>
+                <span>${o}</span>
+              </div>
+            </div>`).join('')}
+          </div>
+          <div id="feedback" class="mt-4 text-center hidden"></div>
+        </div>`;
+    }
+
+    function checkAnswer(idx) {
+      if (answered) return;
+      const c = concepts[currentConcept];
+      const qq = c.questions[currentQ];
+      const opts = document.querySelectorAll('.quiz-option');
+      const fb = document.getElementById('feedback');
+
+      if (idx === qq.correct) {
+        answered = true;
+        score++;
+        opts[qq.correct].classList.add('correct');
+        fb.innerHTML = '<p class="text-green-400 text-xl font-bold">✅ إجابة صحيحة! أحسنت</p>';
+        fb.classList.remove('hidden');
+
+        setTimeout(() => {
+          currentQ++;
+          if (currentQ < c.questions.length) { showQuestion(); }
+          else { showScore(); }
+        }, 1200);
+      } else {
+        opts[idx].classList.add('wrong');
+        fb.innerHTML = '<p class="text-red-400 text-xl font-bold">❌ إجابة خاطئة، حاول مرة أخرى 🔄</p>';
+        fb.classList.remove('hidden');
+        
+        setTimeout(() => {
+          opts[idx].classList.remove('wrong');
+          fb.classList.add('hidden');
+        }, 1000);
+      }
+    }
+
+    function checkGeneralAnswer(idx) {
+      if (answered) return;
+      answered = true;
+      const qq = generalQuestions[currentQ];
+      const opts = document.querySelectorAll('.quiz-option');
+      const fb = document.getElementById('feedback');
+
+      opts[qq.correct].classList.add('correct');
+      if (idx === qq.correct) {
+        score++;
+        fb.innerHTML = `
+          <div class="text-center">
+            <p class="text-green-400 text-xl font-bold mb-3">✅ إجابة صحيحة! أحسنت</p>
+            <p class="text-slate-300 text-lg bg-green-500/10 border border-green-500/30 rounded-lg p-3">${qq.explanation}</p>
+          </div>`;
+      } else {
+        opts[idx].classList.add('wrong');
+        fb.innerHTML = `
+          <div class="text-center">
+            <p class="text-red-400 text-xl font-bold mb-3">❌ إجابة خاطئة</p>
+            <p class="text-slate-300 text-lg bg-red-500/10 border border-red-500/30 rounded-lg p-3">${qq.explanation}</p>
+          </div>`;
+      }
+      fb.classList.remove('hidden');
+
+      setTimeout(() => {
+        currentQ++;
+        if (currentQ < generalQuestions.length) { showGeneralQuestion(); }
+        else { showGeneralScore(); }
+      }, 2000);
+    }
+
+    function showScore() {
+      const c = concepts[currentConcept];
+      const total = c.questions.length;
+      const pct = Math.round((score / total) * 100);
+      const passScore = Math.ceil(total * 0.66); // 66% minimum to pass
+      const isPassed = score >= passScore;
+      
+      const msg = score === total ? '🏆 ممتاز! إجابات كاملة' : isPassed ? '👏 أحسنت! أداء جيد' : '❌ لم تنجح للأسف';
+
+      const conceptKeys = ['energy', 'heat', 'electricity', 'science', 'potential'];
+      const currentIdx = conceptKeys.indexOf(currentConcept);
+
+      let nextButtonHTML = '';
+      if (isPassed) {
+        completedConcepts.add(currentConcept);
+        if (currentIdx < conceptKeys.length - 1) {
+          const nextKey = conceptKeys[currentIdx + 1];
+          unlockedConcepts.add(nextKey);
+          const nextBtn = document.getElementById(`btn-${nextKey}`);
+          if (nextBtn) {
+            nextBtn.style.opacity = '1';
+            nextBtn.style.cursor = 'pointer';
+            nextBtn.disabled = false;
+          }
+          nextButtonHTML = `<button onclick="goHome()" class="px-6 py-2 rounded-xl bg-amber-500 text-slate-900 font-bold hover:bg-amber-400">المفهوم التالي ➡️</button>`;
+        }
+
+      // Enable general questions if all concepts completed
+        if (completedConcepts.size === conceptKeys.length) {
+          const generalBtn = document.getElementById('btn-general');
+          if (generalBtn) {
+            generalBtn.style.opacity = '1';
+            generalBtn.style.cursor = 'pointer';
+            generalBtn.disabled = false;
+          }
+        }
+      }
+
+      document.getElementById('contentArea').innerHTML = '';
+      const summary = document.getElementById('scoreSummary');
+      summary.classList.remove('hidden');
+      summary.innerHTML = `
+        <div class="text-6xl mb-3">${score === total ? '🏆' : isPassed ? '⭐' : '😢'}</div>
+        <h3 class="text-2xl font-bold text-white mb-2">${msg}</h3>
+        <p class="text-slate-300 text-xl mb-1">حصلت على <span class="text-amber-400 font-bold">${score}</span> من <span class="font-bold">${total}</span></p>
+        <p class="text-slate-400 text-lg mb-5">في مفهوم ${c.title}</p>
+        ${!isPassed ? `<p class="text-red-400 text-lg mb-5">⚠️ يجب الحصول على ${passScore} إجابات صحيحة على الأقل لفتح المفهوم التالي</p>` : ''}
+        <div class="flex gap-3 justify-center flex-wrap">
+          <button onclick="showConcept('${currentConcept}')" class="px-6 py-2 rounded-xl bg-slate-700 text-white font-bold hover:bg-slate-600">حاول مرة أخرى 🔄</button>
+          ${nextButtonHTML}
+        </div>`;
+    }
+
+    function showGeneralScore() {
+      const total = generalQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      const msg = pct === 100 ? '🏆 ممتاز! إجابات كاملة' : pct >= 66 ? '👏 أحسنت! أداء جيد' : '💪 حاول مرة أخرى';
+
+      document.getElementById('contentArea').innerHTML = '';
+      const summary = document.getElementById('scoreSummary');
+      summary.classList.remove('hidden');
+      summary.innerHTML = `
+        <div class="text-6xl mb-3">${pct === 100 ? '🏆' : pct >= 66 ? '⭐' : '📚'}</div>
+        <h3 class="text-2xl font-bold text-white mb-2">${msg}</h3>
+        <p class="text-slate-300 text-xl mb-1">حصلت على <span class="text-purple-400 font-bold">${score}</span> من <span class="font-bold">${total}</span></p>
+        <p class="text-slate-400 text-lg mb-5">في الأسئلة العامة</p>
+        <div class="flex gap-3 justify-center flex-wrap">
+          <button onclick="startGeneralQuiz()" class="px-6 py-2 rounded-xl bg-slate-700 text-white font-bold hover:bg-slate-600">أعد المحاولة</button>
+          <button onclick="goHome()" class="px-6 py-2 rounded-xl bg-purple-500 text-white font-bold hover:bg-purple-400">الرجوع للرئيسية</button>
+        </div>`;
+    }
+
+    function goHome() {
+      document.getElementById('contentArea').classList.add('hidden');
+      document.getElementById('contentArea').innerHTML = '';
+      document.getElementById('scoreSummary').classList.add('hidden');
+      document.getElementById('btnGroup').classList.remove('hidden');
+      document.getElementById('objectivesSection').classList.remove('hidden');
+      currentQ = 0;
+      score = 0;
+      inGeneralQuiz = false;
+    }
+
+    function startGeneralQuiz() {
+      inGeneralQuiz = true;
+      currentQ = 0;
+      score = 0;
+      answered = false;
+      document.getElementById('scoreSummary').classList.add('hidden');
+      document.getElementById('contentArea').classList.remove('hidden');
+      showGeneralQuestion();
+    }
+
+    // Element SDK
+    const defaultConfig = {
+      main_title: 'طاقة الوضع',
+      background_color: '#0f172a',
+      surface_color: '#1e293b',
+      text_color: '#f8fafc',
+      primary_action_color: '#facc15',
+      secondary_action_color: '#94a3b8',
+      font_family: 'Tajawal',
+      font_size: 16
+    };
+
+    function applyConfig(config) {
+      const t = config.main_title || defaultConfig.main_title;
+      document.getElementById('mainTitle').textContent = t;
+
+      const bg = config.background_color || defaultConfig.background_color;
+      const surface = config.surface_color || defaultConfig.surface_color;
+      const txt = config.text_color || defaultConfig.text_color;
+      const primary = config.primary_action_color || defaultConfig.primary_action_color;
+      const font = config.font_family || defaultConfig.font_family;
+      const size = config.font_size || defaultConfig.font_size;
+
+      document.getElementById('app').style.background = `linear-gradient(135deg, ${bg} 0%, ${surface} 50%, ${bg} 100%)`;
+      document.getElementById('mainTitle').style.color = txt;
+      document.getElementById('mainTitle').style.fontFamily = `${font}, Tajawal, sans-serif`;
+      document.getElementById('mainTitle').style.fontSize = `${size * 2.2}px`;
+    }
+
+    function makeMutable(key) {
+      return {
+        get: () => window.elementSdk.config[key] || defaultConfig[key],
+        set: (v) => { window.elementSdk.config[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+      };
+    }
+
+    if (window.elementSdk) window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => applyConfig(config),
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          makeMutable('background_color'),
+          makeMutable('surface_color'),
+          makeMutable('text_color'),
+          makeMutable('primary_action_color'),
+          makeMutable('secondary_action_color')
+        ],
+        borderables: [],
+        fontEditable: makeMutable('font_family'),
+        fontSizeable: makeMutable('font_size')
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['main_title', config.main_title || defaultConfig.main_title]
+      ])
+    });
+
+    lucide.createIcons();
+  </script>
+  
+</body>
+</html>
